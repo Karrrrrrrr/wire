@@ -183,14 +183,19 @@ type StructFields struct{}
 //	func NewStruct() S { /* ... */ }
 //	var Set = wire.NewSet(wire.FieldsOf(new(S), "MyFoo", "MyBar"))
 //
-//	or
+// or
 //
 //	func NewStruct() *S { /* ... */ }
 //	var Set = wire.NewSet(wire.FieldsOf(new(*S), "MyFoo", "MyBar"))
 //
-//	If the structType argument is a pointer to a pointer to a struct, then FieldsOf
-//	additionally provides a pointer to each field type (e.g., *Foo and *Bar in the
-//	example above).
+// As a special case, if a single name "*" is given, then all of the fields in
+// the struct will be provided:
+//
+//	var Set = wire.NewSet(wire.FieldsOf(new(S), "*"))
+//
+// If the structType argument is a pointer to a pointer to a struct, then FieldsOf
+// additionally provides a pointer to each field type (e.g., *Foo and *Bar in the
+// example above).
 func FieldsOf(structType interface{}, fieldNames ...string) StructFields {
 	return StructFields{}
 }
